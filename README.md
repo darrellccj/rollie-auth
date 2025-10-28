@@ -1,2 +1,4 @@
 # rollie-auth
-Blockchain POC School Assignment
+Blockchain & Distributed Ledger Module Assignment
+
+Proof-of-Concept Project
