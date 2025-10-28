@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RollieAuth - Rolex Authentication</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("tablinks");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="logo-div">
+      <a href="#" class="brand-logo">
+          <img src="/img/logo.png" alt="Logo" style="width:4em; height:4em;" id="logo">
+      </a>
+    </div>
+    <h1 class="Name">RollieAuth</h1>
+    <button id="connect-wallet">Connect Wallet</button>
+    <p id="wallet-address"></p>
+  </header>
+
+  <main>
+    <!-- Wallet Connection
+    <section id="wallet-section">
+      <h2>Connect Your Wallet</h2>
+      <button id="connect-wallet">Connect Wallet</button>
+      <p id="wallet-address"></p>
+    </section> -->
+
+    <div class="tab">
+      <button class="tablinks" onclick="openTab(event, 'customer')">Customer</button>
+      <button class="tablinks" onclick="openTab(event, 'manufacturer')">Manufacturer</button>
+      <button class="tablinks" onclick="openTab(event, 'retailer')">Retailer</button>
+      <button class="tablinks" onclick="openTab(event, 'staff')">Staff</button>
+    </div>
+
+    <div id="customer" class="tabcontent" style="display: block;">
+      <!-- Verify Watch -->
+      <section id="verify-watch">
+        <h2>Verify Watch Authenticity</h2>
+        <div class="input">
+          <input type="number" id="verify-serial-number" placeholder="Serial Number">
+        </div>
+        <button id="verify-watch-btn">Verify Watch</button>
+        <div id="verify-result"></div>
+      </section>
+    </div>
+
+    <div id="manufacturer" class="tabcontent" style="display: none;">
+      <!-- Register Watch -->
+      <section id="register-watch">
+        <h2>Register a New Watch</h2>
+        <div class="input">
+          <input type="number" id="serial-number" placeholder="Serial Number">
+          <br>
+          <input type="text" id="model" placeholder="Model">
+          <br>
+          <input type="text" id="ownerName" placeholder="Owner Name">
+        </div>
+        <button id="register-watch-btn">Register Watch</button>
+      </section>
+    </div>
+
+    <div id="retailer" class="tabcontent" style="display: none;">
+      <!-- Transfer Ownership -->
+      <section id="transfer-ownership">
+        <h2>Transfer Ownership</h2>
+        <div class="input">
+          <input type="number" id="transfer-serial-number" placeholder="Serial Number">
+          <br>
+          <input type="text" id="new-owner-name" placeholder="New Owner Name">
+          <br>
+          <input type="text" id="new-owner" placeholder="New Owner Address">
+          <br>
+          <input type="number" id="transfer-amount" placeholder="Amount (e.g., price)">
+        </div>
+        <button id="transfer-ownership-btn">Transfer Ownership</button>
+      </section>
+    </div>
+
+    <div id="staff" class="tabcontent" style="display: none;">
+      <!-- Update Watch Status -->
+      <section id="update-status">
+        <h2>Update Watch Status</h2>
+        <div class="input">
+          <input type="number" id="status-serial-number" placeholder="Serial Number">
+          <br>
+          <select id="status-select">
+            <option value="Authentic">Authentic</option>
+            <option value="Stolen">Stolen</option>
+          </select>
+        </div>
+        <button id="update-status-btn">Update Status</button>
+        <p id="update-status-result"></p>
+      </section>
+
+      <!-- Check Wallet Balance -->
+      <section>
+        <h2>Check Wallet Balance</h2>
+        <div class="input">
+          <input type="text" id="balanceAddress" placeholder="Wallet Address">
+        </div>
+        <button id="check-balance-btn">Check Balance</button>
+        <p id="showbalance"></p>
+      </section>
+
+      <!-- Mint Coins -->
+      <section>
+        <h2>Mint Coins</h2>
+        <div class="input">
+          <input type="text" id="receiverAddress" placeholder="Receiver Address">
+          <br>
+          <input type="number" id="mintAmount" placeholder="Amount">
+        </div>
+        <button id="mint-coins-btn">Mint</button>
+        <p id="mint-message"></p>
+
+      </section>
+    </div>
+
+    <!-- All Watches Section -->
+    <section id="all-watches">
+      <h2>All Rolex</h2>
+      <button id="refresh-watches">Refresh</button>
+      <div id="watch-list"></div>
+  </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 RollieAuth. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

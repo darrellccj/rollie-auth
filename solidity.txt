@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.10;
+
+contract RollieAuth {
+    // Structure to store the owner's details
+    struct Owner {
+        string name;          // Owner's name
+        address walletAddress; // Owner's wallet address
+    }
+
+    // Structure to store watch details
+    struct Watch {
+        uint serialNumber;   // Unique serial number of the watch
+        string model;        // Model name of the watch
+        string status;       // Status of the watch (e.g., "Authentic", "Stolen")
+        Owner owner;         // Owner details
+    }
+
+    // Mapping to store token balances for users
+    mapping(address => uint) public balances;
+
+    // Mapping to keep track of watches by their serial number
+    mapping(uint => Watch) private watchList;
+
+    // Array to store serial numbers of all registered watches
+    uint[] public watchSerialNumbers;
+
+    // Total count of watches registered
+    uint public watchCount;
+
+    // Events to log important actions in the contract
+    event WatchRegistered(uint serialNumber, string model, address owner);
+    event OwnershipTransferred(uint serialNumber, address previousOwner, address newOwner);
+    event WatchStatusUpdated(uint serialNumber, string newStatus);
+    event CoinsMinted(address receiver, uint amount);
+
+    // Constructor: Runs once when the contract is deployed
+    constructor() {
+        // Pre-loads some example users with tokens
+        mintCoins(0xa67581333f96d6b97B3683B521D07615cd7b455B, 5000);
+        mintCoins(0xA26B346D0072f6D0498536537cDddC3C870aD5B6, 10000);
+
+        // Pre-loads some example watches
+        registerNewWatch(123456, "Rolex Submariner", "Owner 1", 0xa67581333f96d6b97B3683B521D07615cd7b455B);
+        registerNewWatch(123457, "Rolex Daytona", "Owner 2", 0xA26B346D0072f6D0498536537cDddC3C870aD5B6);
+    }
+
+    // Function to register a new watch
+    function registerNewWatch(uint _serialNumber, string memory _model, string memory _ownerName, address _owner) public {
+        watchCount++; // Increase total watch count
+
+        // Store the watch details
+        watchList[_serialNumber] = Watch({
+            serialNumber: _serialNumber,
+            model: _model,
+            status: "Authentic", // Default status is "Authentic"
+            owner: Owner(_ownerName, _owner)
+        });
+
+        // Add serial number to the list
+        watchSerialNumbers.push(_serialNumber);
+
+        // Log the registration event
+        emit WatchRegistered(_serialNumber, _model, _owner);
+    }
+
+    // Function to transfer ownership of a watch
+    function transferOwnership(uint _serialNumber, string memory _newOwnerName, address _newOwner, uint _amount) public {
+        // Ensure the watch is authentic before transferring
+        require(keccak256(abi.encodePacked(watchList[_serialNumber].status)) == keccak256(abi.encodePacked("Authentic")), "Cannot transfer a stolen watch");
+
+        // Get the current owner's address
+        address previousOwner = watchList[_serialNumber].owner.walletAddress;
+
+        // Transfer coins from the new owner to the previous owner
+        transferCoins(_newOwner, previousOwner, _amount);
+
+        // Update the watch's owner
+        watchList[_serialNumber].owner = Owner(_newOwnerName, _newOwner);
+
+        // Log the ownership transfer
+        emit OwnershipTransferred(
+            _serialNumber, 
+            previousOwner, 
+            _newOwner);
+    }
+
+    // Function to update the status of a watch (e.g., mark it as stolen)
+    function updateWatchStatus(uint _serialNumber, string memory _newStatus) public {
+        // Update the status of the watch
+        watchList[_serialNumber].status = _newStatus;
+
+        // Log the status update event
+        emit WatchStatusUpdated(_serialNumber, _newStatus);
+    }
+
+    // Function to mint (create) new coins and assign them to a user
+    function mintCoins(address receiver, uint amount) public {
+        balances[receiver] += amount;
+        emit CoinsMinted(receiver, amount);
+    }
+
+    // Function to transfer coins from one user to another
+    function transferCoins(address sender, address receiver, uint amount) public {
+        require(balances[sender] >= amount, "Insufficient balance."); // Check if sender has enough balance
+        balances[sender] -= amount; // Deduct coins from sender
+        balances[receiver] += amount; // Add coins to receiver
+    }
+
+    // Function to retrieve details of a watch by its serial number
+    function getWatchDetails(uint _serialNumber) public view returns (string memory, string memory, address, string memory) {
+        Watch memory watch = watchList[_serialNumber];
+        return (
+                watch.model, 
+                watch.owner.name, 
+                watch.owner.walletAddress, 
+                watch.status
+                );
+    }
+
+    //
+    function getAllSerialNumbers() public view returns (uint256[] memory) {
+        return watchSerialNumbers;  // Assuming watchSerialNumbers[] exists
+    }
+}

@@ -1,0 +1,152 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #006039;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 1000'%3E%3Cg fill-opacity='0.82'%3E%3Ccircle fill='%23006039' cx='50' cy='0' r='50'/%3E%3Cg fill='%23026238' %3E%3Ccircle cx='0' cy='50' r='50'/%3E%3Ccircle cx='100' cy='50' r='50'/%3E%3C/g%3E%3Ccircle fill='%23046536' cx='50' cy='100' r='50'/%3E%3Cg fill='%23066735' %3E%3Ccircle cx='0' cy='150' r='50'/%3E%3Ccircle cx='100' cy='150' r='50'/%3E%3C/g%3E%3Ccircle fill='%23086933' cx='50' cy='200' r='50'/%3E%3Cg fill='%230a6c32' %3E%3Ccircle cx='0' cy='250' r='50'/%3E%3Ccircle cx='100' cy='250' r='50'/%3E%3C/g%3E%3Ccircle fill='%230c6e31' cx='50' cy='300' r='50'/%3E%3Cg fill='%230e702f' %3E%3Ccircle cx='0' cy='350' r='50'/%3E%3Ccircle cx='100' cy='350' r='50'/%3E%3C/g%3E%3Ccircle fill='%2310722e' cx='50' cy='400' r='50'/%3E%3Cg fill='%2312752c' %3E%3Ccircle cx='0' cy='450' r='50'/%3E%3Ccircle cx='100' cy='450' r='50'/%3E%3C/g%3E%3Ccircle fill='%2314772b' cx='50' cy='500' r='50'/%3E%3Cg fill='%2316792a' %3E%3Ccircle cx='0' cy='550' r='50'/%3E%3Ccircle cx='100' cy='550' r='50'/%3E%3C/g%3E%3Ccircle fill='%23187c28' cx='50' cy='600' r='50'/%3E%3Cg fill='%231a7e27' %3E%3Ccircle cx='0' cy='650' r='50'/%3E%3Ccircle cx='100' cy='650' r='50'/%3E%3C/g%3E%3Ccircle fill='%231c8025' cx='50' cy='700' r='50'/%3E%3Cg fill='%231e8324' %3E%3Ccircle cx='0' cy='750' r='50'/%3E%3Ccircle cx='100' cy='750' r='50'/%3E%3C/g%3E%3Ccircle fill='%23208523' cx='50' cy='800' r='50'/%3E%3Cg fill='%23228721' %3E%3Ccircle cx='0' cy='850' r='50'/%3E%3Ccircle cx='100' cy='850' r='50'/%3E%3C/g%3E%3Ccircle fill='%23248920' cx='50' cy='900' r='50'/%3E%3Cg fill='%23268c1e' %3E%3Ccircle cx='0' cy='950' r='50'/%3E%3Ccircle cx='100' cy='950' r='50'/%3E%3C/g%3E%3Ccircle fill='%23288E1D' cx='50' cy='1000' r='50'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
+  background-size: contain;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #006039;
+  color: #fff;
+  padding: 13px;
+  text-align: center;
+  font-family: Garamond;
+}
+
+.logo-div {
+  margin:0;
+  padding:0;
+}
+
+.Name {
+  margin: 0;
+  padding: 0;
+  margin-bottom: 0.7rem;
+}
+
+main {
+  padding: 20px;
+}
+
+section {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg stroke='%23FFFFFF' stroke-width='0' %3E%3Crect fill='%23FBFBFB' x='-60' y='-60' width='110' height='240'/%3E%3C/g%3E%3C/svg%3E");
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  padding: 20px;
+  margin-left: 10rem;
+  margin-right: 10rem;
+  text-align: center;
+}
+
+h2 {
+  margin-top: 0;
+  font-family: Garamond;
+}
+
+.input {
+  display: block;
+  margin: auto;
+}
+
+input, select {
+  width: 15rem;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  background-color: #a37e2c;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bolder;
+}
+
+button:hover {
+  background-color: #cfb57d;
+  color: #000;
+}
+
+footer {
+  background-color: #006039;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  /* position: fixed; */
+  bottom: 0;
+
+}
+
+.watch-item {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 10px;
+  margin-left: 5rem;
+  margin-right: 5rem;
+  text-align: left;
+}
+
+.watch-item p {
+  margin: 5px 0;
+}
+
+.tab {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+  margin-left: 10rem;
+  margin-right: 10rem;
+}
+
+.tablinks {
+  background-color: #009c5d;
+  box-shadow: 0 6px 0 #1f6548 , 0 5px 15px -4px #000;
+  padding: 15px;
+  font-size: 15px;
+  border-radius: 5px;
+  margin-left: 10px;
+  margin-right: 10px;
+  transition: box-shadow 0.2s ease-in-out, margin-top 0.2s ease-in-out, opacity 0.2s ease-in-out;
+  text-transform: uppercase;
+  font-weight: bolder;
+  letter-spacing: 2px;
+}
+
+.tablinks:hover {
+  opacity: 0.9;
+  outline: 0;
+  background-color: #009c5d;
+  color: #FFFFFF;
+}
+
+.tablinks:active {
+  box-shadow: none;
+  margin-top: 6px;
+}
+
+/* .tabcontent {
+  text-align: center;
+} */
+
+#connect-wallet{
+  margin-left: auto;
+}
+
+#refresh-watches {
+  margin-bottom: 20px;
+}
+
+
